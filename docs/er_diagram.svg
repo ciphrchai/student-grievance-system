@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 910" width="1480" height="910" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; fill: #475569; }
+      .box { fill: #ffffff; stroke: #1b365d; stroke-width: 1.6; rx: 6; }
+      .hdr { fill: #1b365d; }
+      .hdr-text { fill: #ffffff; font-size: 13px; font-weight: 700; }
+      .col { font-size: 11.5px; fill: #1e293b; }
+      .pk { font-weight: 700; fill: #0f172a; text-decoration: underline; }
+      .tag-pk { fill: #dbeafe; stroke: #2563eb; stroke-width: 0.8; rx: 3; }
+      .tag-fk { fill: #fef3c7; stroke: #d97706; stroke-width: 0.8; rx: 3; }
+      .tag-uk { fill: #e2e8f0; stroke: #64748b; stroke-width: 0.8; rx: 3; }
+      .tag-txt { font-size: 9px; font-weight: 700; fill: #1e293b; }
+      .rel { fill: none; stroke: #334155; stroke-width: 1.5; }
+      .rel-label { font-size: 11px; fill: #334155; font-weight: 600; }
+      .card-label { font-size: 11px; fill: #1b365d; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1480" height="910"/>
+
+  <!-- Diagram Header -->
+  <text x="40" y="34" class="title">Entity-Relationship (ER) Diagram — Student Grievance &amp; Complaint Management System</text>
+  <text x="40" y="52" class="subtitle">9 Normalised Tables (3NF) &bull; Primary Keys (PK), Foreign Keys (FK), Unique Keys (UK) &amp; 70% Resolution Verification</text>
+
+  <!-- ==================== RELATIONSHIP LINES ==================== -->
+  <!-- 1. Department (1) -> Student (N) -->
+  <path class="rel" d="M 185 215 L 185 320" marker-end="url(#arrow)"/>
+  <text x="193" y="242" class="card-label">1</text>
+  <text x="193" y="272" class="rel-label">enrolls</text>
+  <text x="193" y="310" class="card-label">N</text>
+
+  <!-- 2. Department (1) -> Staff (N) routed cleanly along top -->
+  <path class="rel" d="M 330 105 L 385 105 L 385 68 L 1060 68 L 1060 105 L 1095 105" marker-end="url(#arrow)"/>
+  <text x="342" y="98" class="card-label">1</text>
+  <text x="680" y="62" class="rel-label">employs (1 : N)</text>
+  <text x="1078" y="98" class="card-label">N</text>
+
+  <!-- 3. Category (1) -> Complaint (N) -->
+  <path class="rel" d="M 715 245 L 715 320" marker-end="url(#arrow)"/>
+  <text x="723" y="264" class="card-label">1</text>
+  <text x="723" y="286" class="rel-label">classifies</text>
+  <text x="723" y="312" class="card-label">N</text>
+
+  <!-- 4. Student (1) -> Complaint (N) -->
+  <path class="rel" d="M 330 430 L 540 430" marker-end="url(#arrow)"/>
+  <text x="342" y="422" class="card-label">1</text>
+  <text x="412" y="422" class="rel-label">raises ticket</text>
+  <text x="524" y="422" class="card-label">N</text>
+
+  <!-- 5. Complaint (1) -> Assignment (N) -->
+  <path class="rel" d="M 885 455 L 1095 455" marker-end="url(#arrow)"/>
+  <text x="896" y="447" class="card-label">1</text>
+  <text x="955" y="447" class="rel-label">allocated via</text>
+  <text x="1080" y="447" class="card-label">N</text>
+
+  <!-- 6. Staff (1) -> Assignment (N) -->
+  <path class="rel" d="M 1245 305 L 1245 370" marker-end="url(#arrow)"/>
+  <text x="1253" y="324" class="card-label">1</text>
+  <text x="1253" y="344" class="rel-label">handles / assigns</text>
+  <text x="1253" y="363" class="card-label">N</text>
+
+  <!-- 7. Student (1) -> Complaint_Support (N) -->
+  <path class="rel" d="M 155 545 L 155 660" marker-end="url(#arrow)"/>
+  <text x="163" y="566" class="card-label">1</text>
+  <text x="163" y="605" class="rel-label">likes &amp; confirms</text>
+  <text x="163" y="652" class="card-label">N</text>
+
+  <!-- 8. Complaint (1) -> Complaint_Support (N) -->
+  <path class="rel" d="M 595 545 L 595 595 L 325 595 L 325 660" marker-end="url(#arrow)"/>
+  <text x="602" y="566" class="card-label">1</text>
+  <text x="410" y="588" class="rel-label">supported by (70% rule)</text>
+  <text x="333" y="652" class="card-label">N</text>
+
+  <!-- 9. Complaint (1) -> Feedback (1) -->
+  <path class="rel" d="M 720 545 L 720 660" marker-end="url(#arrow)"/>
+  <text x="728" y="566" class="card-label">1</text>
+  <text x="728" y="608" class="rel-label">receives</text>
+  <text x="728" y="652" class="card-label">1</text>
+
+  <!-- 10. Student (1) -> Feedback (N) -->
+  <path class="rel" d="M 285 545 L 285 628 L 625 628 L 625 660" marker-end="url(#arrow)"/>
+  <text x="292" y="566" class="card-label">1</text>
+  <text x="435" y="622" class="rel-label">gives feedback</text>
+  <text x="633" y="652" class="card-label">N</text>
+
+  <!-- 11. Complaint (1) -> Resolution (1) -->
+  <path class="rel" d="M 835 545 L 835 612 L 1165 612 L 1165 660" marker-end="url(#arrow)"/>
+  <text x="843" y="566" class="card-label">1</text>
+  <text x="965" y="605" class="rel-label">resolved by (1 : 1)</text>
+  <text x="1173" y="652" class="card-label">1</text>
+
+  <!-- 12. Staff (1) -> Resolution (N) routed cleanly along right margin -->
+  <path class="rel" d="M 1395 210 L 1442 210 L 1442 745 L 1400 745" marker-end="url(#arrow)"/>
+  <text x="1405" y="203" class="card-label">1</text>
+  <text x="1428" y="510" class="rel-label" transform="rotate(-90 1428 510)">records resolution (1 : N)</text>
+  <text x="1408" y="738" class="card-label">N</text>
+
+  <!-- ==================== ENTITY BOXES ==================== -->
+
+  <!-- 1. DEPARTMENT -->
+  <g transform="translate(40,85)">
+    <rect class="box" width="290" height="130"/>
+    <path class="hdr" d="M 6 0 H 284 A 6 6 0 0 1 290 6 V 30 H 0 V 6 A 6 6 0 0 1 6 0 Z"/>
+    <text x="12" y="20" class="hdr-text">DEPARTMENT</text>
+    <rect class="tag-pk" x="10" y="39" width="24" height="14"/><text x="15" y="49" class="tag-txt">PK</text>
+    <text x="42" y="50" class="col pk">dept_id : INT</text>
+    <rect class="tag-uk" x="10" y="61" width="24" height="14"/><text x="15" y="71" class="tag-txt">UK</text>
+    <text x="42" y="72" class="col">dept_name : VARCHAR(80)</text>
+    <text x="42" y="94" class="col">hod_name : VARCHAR(80)</text>
+    <text x="42" y="116" class="col">building_block : VARCHAR(40)</text>
+  </g>
+
+  <!-- 2. CATEGORY -->
+  <g transform="translate(570,85)">
+    <rect class="box" width="290" height="160"/>
+    <path class="hdr" d="M 6 0 H 284 A 6 6 0 0 1 290 6 V 30 H 0 V 6 A 6 6 0 0 1 6 0 Z"/>
+    <text x="12" y="20" class="hdr-text">CATEGORY</text>
+    <rect class="tag-pk" x="10" y="39" width="24" height="14"/><text x="15" y="49" class="tag-txt">PK</text>
+    <text x="42" y="50" class="col pk">category_id : INT</text>
+    <rect class="tag-uk" x="10" y="61" width="24" height="14"/><text x="15" y="71" class="tag-txt">UK</text>
+    <text x="42" y="72" class="col">category_name : VARCHAR(60)</text>
+    <text x="42" y="94" class="col">description : VARCHAR(200)</text>
+    <text x="42" y="116" class="col">priority_level : ENUM</text>
+    <text x="42" y="138" class="col">sla_hours : INT (CHECK &gt; 0)</text>
+  </g>
+
+  <!-- 3. STAFF -->
+  <g transform="translate(1095,85)">
+    <rect class="box" width="300" height="220"/>
+    <path class="hdr" d="M 6 0 H 294 A 6 6 0 0 1 300 6 V 30 H 0 V 6 A 6 6 0 0 1 6 0 Z"/>
+    <text x="12" y="20" class="hdr-text">STAFF</text>
+    <rect class="tag-pk" x="10" y="39" width="24" height="14"/><text x="15" y="49" class="tag-txt">PK</text>
+    <text x="42" y="50" class="col pk">staff_id : INT</text>
+    <rect class="tag-uk" x="10" y="61" width="24" height="14"/><text x="15" y="71" class="tag-txt">UK</text>
+    <text x="42" y="72" class="col">employee_code : VARCHAR(20)</text>
+    <text x="42" y="94" class="col">name : VARCHAR(80)</text>
+    <rect class="tag-uk" x="10" y="105" width="24" height="14"/><text x="15" y="115" class="tag-txt">UK</text>
+    <text x="42" y="116" class="col">email : VARCHAR(100)</text>
+    <text x="42" y="138" class="col">password_hash : VARCHAR(255)</text>
+    <text x="42" y="160" class="col">role : ENUM('Admin','Staff')</text>
+    <text x="42" y="182" class="col">designation : VARCHAR(60)</text>
+    <rect class="tag-fk" x="10" y="193" width="24" height="14"/><text x="15" y="203" class="tag-txt">FK</text>
+    <text x="42" y="204" class="col">dept_id : INT &rarr; Department</text>
+  </g>
+
+  <!-- 4. STUDENT -->
+  <g transform="translate(40,320)">
+    <rect class="box" width="290" height="225"/>
+    <path class="hdr" d="M 6 0 H 284 A 6 6 0 0 1 290 6 V 30 H 0 V 6 A 6 6 0 0 1 6 0 Z"/>
+    <text x="12" y="20" class="hdr-text">STUDENT (100 Students)</text>
+    <rect class="tag-pk" x="10" y="39" width="24" height="14"/><text x="15" y="49" class="tag-txt">PK</text>
+    <text x="42" y="50" class="col pk">student_id : INT</text>
+    <rect class="tag-uk" x="10" y="61" width="24" height="14"/><text x="15" y="71" class="tag-txt">UK</text>
+    <text x="42" y="72" class="col">usn : VARCHAR(15)</text>
+    <text x="42" y="94" class="col">name : VARCHAR(80)</text>
+    <rect class="tag-uk" x="10" y="105" width="24" height="14"/><text x="15" y="115" class="tag-txt">UK</text>
+    <text x="42" y="116" class="col">email : VARCHAR(100)</text>
+    <text x="42" y="138" class="col">password_hash : VARCHAR(255)</text>
+    <text x="42" y="160" class="col">phone : VARCHAR(15)</text>
+    <text x="42" y="182" class="col">semester : TINYINT (1..8)</text>
+    <rect class="tag-fk" x="10" y="193" width="24" height="14"/><text x="15" y="203" class="tag-txt">FK</text>
+    <text x="42" y="204" class="col">dept_id : INT &rarr; Department</text>
+  </g>
+
+  <!-- 5. COMPLAINT -->
+  <g transform="translate(540,320)">
+    <rect class="box" width="345" height="225"/>
+    <path class="hdr" d="M 6 0 H 339 A 6 6 0 0 1 345 6 V 30 H 0 V 6 A 6 6 0 0 1 6 0 Z"/>
+    <text x="12" y="20" class="hdr-text">COMPLAINT (Ticket)</text>
+    <rect class="tag-pk" x="10" y="39" width="24" height="14"/><text x="15" y="49" class="tag-txt">PK</text>
+    <text x="42" y="50" class="col pk">complaint_id : INT</text>
+    <rect class="tag-fk" x="10" y="61" width="24" height="14"/><text x="15" y="71" class="tag-txt">FK</text>
+    <text x="42" y="72" class="col">student_id : INT &rarr; Student</text>
+    <rect class="tag-fk" x="10" y="83" width="24" height="14"/><text x="15" y="93" class="tag-txt">FK</text>
+    <text x="42" y="94" class="col">category_id : INT &rarr; Category</text>
+    <text x="42" y="116" class="col">title : VARCHAR(150)</text>
+    <text x="42" y="138" class="col">description : TEXT</text>
+    <text x="42" y="160" class="col">status : ENUM (Pending..Closed)</text>
+    <text x="42" y="182" class="col">submitted_at : DATETIME</text>
+    <text x="42" y="204" class="col">updated_at : DATETIME</text>
+  </g>
+
+  <!-- 6. ASSIGNMENT -->
+  <g transform="translate(1095,370)">
+    <rect class="box" width="300" height="175"/>
+    <path class="hdr" d="M 6 0 H 294 A 6 6 0 0 1 300 6 V 30 H 0 V 6 A 6 6 0 0 1 6 0 Z"/>
+    <text x="12" y="20" class="hdr-text">ASSIGNMENT</text>
+    <rect class="tag-pk" x="10" y="39" width="24" height="14"/><text x="15" y="49" class="tag-txt">PK</text>
+    <text x="42" y="50" class="col pk">assignment_id : INT</text>
+    <rect class="tag-fk" x="10" y="61" width="24" height="14"/><text x="15" y="71" class="tag-txt">FK</text>
+    <text x="42" y="72" class="col">complaint_id : INT &rarr; Complaint</text>
+    <rect class="tag-fk" x="10" y="83" width="24" height="14"/><text x="15" y="93" class="tag-txt">FK</text>
+    <text x="42" y="94" class="col">staff_id : INT &rarr; Staff</text>
+    <rect class="tag-fk" x="10" y="105" width="24" height="14"/><text x="15" y="115" class="tag-txt">FK</text>
+    <text x="42" y="116" class="col">assigned_by : INT &rarr; Staff</text>
+    <text x="42" y="138" class="col">assigned_at : DATETIME</text>
+    <text x="42" y="160" class="col">remarks : VARCHAR(255)</text>
+  </g>
+
+  <!-- 7. COMPLAINT_SUPPORT (70% Verification) -->
+  <g transform="translate(40,660)">
+    <rect class="box" width="350" height="180"/>
+    <path class="hdr" d="M 6 0 H 344 A 6 6 0 0 1 350 6 V 30 H 0 V 6 A 6 6 0 0 1 6 0 Z"/>
+    <text x="12" y="20" class="hdr-text">COMPLAINT_SUPPORT (Likes &amp; 70% Gate)</text>
+    <rect class="tag-pk" x="10" y="39" width="24" height="14"/><text x="15" y="49" class="tag-txt">PK</text>
+    <text x="42" y="50" class="col pk">support_id : INT</text>
+    <rect class="tag-fk" x="10" y="61" width="24" height="14"/><text x="15" y="71" class="tag-txt">FK</text>
+    <text x="42" y="72" class="col">complaint_id : INT (UK with student_id)</text>
+    <rect class="tag-fk" x="10" y="83" width="24" height="14"/><text x="15" y="93" class="tag-txt">FK</text>
+    <text x="42" y="94" class="col">student_id : INT &rarr; Student</text>
+    <text x="42" y="116" class="col">liked_at : DATETIME</text>
+    <text x="42" y="138" class="col">confirmed_resolved : TINYINT (0 / 1)</text>
+    <text x="42" y="160" class="col">confirmed_at : DATETIME NULL</text>
+  </g>
+
+  <!-- 8. FEEDBACK -->
+  <g transform="translate(540,660)">
+    <rect class="box" width="345" height="180"/>
+    <path class="hdr" d="M 6 0 H 339 A 6 6 0 0 1 345 6 V 30 H 0 V 6 A 6 6 0 0 1 6 0 Z"/>
+    <text x="12" y="20" class="hdr-text">FEEDBACK</text>
+    <rect class="tag-pk" x="10" y="39" width="24" height="14"/><text x="15" y="49" class="tag-txt">PK</text>
+    <text x="42" y="50" class="col pk">feedback_id : INT</text>
+    <rect class="tag-fk" x="10" y="61" width="24" height="14"/><text x="15" y="71" class="tag-txt">FK</text>
+    <text x="42" y="72" class="col">complaint_id : INT (UNIQUE 1:1)</text>
+    <rect class="tag-fk" x="10" y="83" width="24" height="14"/><text x="15" y="93" class="tag-txt">FK</text>
+    <text x="42" y="94" class="col">student_id : INT &rarr; Student</text>
+    <text x="42" y="116" class="col">rating : TINYINT (CHECK 1..5)</text>
+    <text x="42" y="138" class="col">comments : TEXT</text>
+    <text x="42" y="160" class="col">submitted_at : DATETIME</text>
+  </g>
+
+  <!-- 9. RESOLUTION -->
+  <g transform="translate(1070,660)">
+    <rect class="box" width="325" height="160"/>
+    <path class="hdr" d="M 6 0 H 319 A 6 6 0 0 1 325 6 V 30 H 0 V 6 A 6 6 0 0 1 6 0 Z"/>
+    <text x="12" y="20" class="hdr-text">RESOLUTION</text>
+    <rect class="tag-pk" x="10" y="39" width="24" height="14"/><text x="15" y="49" class="tag-txt">PK</text>
+    <text x="42" y="50" class="col pk">resolution_id : INT</text>
+    <rect class="tag-fk" x="10" y="61" width="24" height="14"/><text x="15" y="71" class="tag-txt">FK</text>
+    <text x="42" y="72" class="col">complaint_id : INT (UNIQUE 1:1)</text>
+    <rect class="tag-fk" x="10" y="83" width="24" height="14"/><text x="15" y="93" class="tag-txt">FK</text>
+    <text x="42" y="94" class="col">staff_id : INT &rarr; Staff</text>
+    <text x="42" y="116" class="col">resolution_notes : TEXT</text>
+    <text x="42" y="138" class="col">resolved_at : DATETIME</text>
+  </g>
+
+  <!-- Legend / Trigger Footnote -->
+  <rect x="40" y="860" width="1355" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="54" y="881" class="subtitle">
+    <tspan font-weight="700" fill="#1b365d">Triggers:</tspan>
+    trg_after_assignment_insert (Pending &rarr; Assigned) &nbsp;|&nbsp;
+    trg_after_resolution_insert (&rarr; Resolved) &nbsp;|&nbsp;
+    trg_prevent_premature_close (Blocks Closed unless Resolved &amp; &ge;70% supporting students confirmed)
+  </text>
+</svg>

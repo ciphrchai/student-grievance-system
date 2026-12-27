@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <div>
+    <h4 class="mb-0">Student Dashboard</h4>
+    <div class="text-muted small">
+      {{ current_user.name }} ({{ current_user.usn }}) &bull; {{ current_user.dept_name }} &bull; Sem {{ current_user.semester }}
+    </div>
+  </div>
+</div>
+
+<!-- Summary Counts -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card stat-card"><div class="card-body py-2">
+      <div class="text-muted small">My Tickets</div>
+      <div class="stat-num">{{ stats.total }}</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card"><div class="card-body py-2">
+      <div class="text-muted small">Active</div>
+      <div class="stat-num text-warning">{{ stats.active }}</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card"><div class="card-body py-2">
+      <div class="text-muted small">Resolved / Closed</div>
+      <div class="stat-num text-success">{{ stats.resolved }}</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card"><div class="card-body py-2">
+      <div class="text-muted small">Awaiting My Verification</div>
+      <div class="stat-num text-primary">{{ stats.awaiting_confirm }}</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- Raise New Complaint Ticket Form -->
+<div class="card mb-4">
+  <div class="card-header fw-semibold">Raise a New Complaint Ticket</div>
+  <div class="card-body">
+    <form method="POST" action="{{ url_for('submit_complaint') }}">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label small fw-semibold">Category *</label>
+          <select name="category_id" class="form-select form-select-sm" required>
+            <option value="">Select category</option>
+            {% for cat in categories %}
+              <option value="{{ cat.category_id }}">
+                {{ cat.category_name }} ({{ cat.priority_level }}, SLA {{ cat.sla_hours }}h)
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label small fw-semibold">Title *</label>
+          <input type="text" name="title" class="form-control form-control-sm" maxlength="150" required
+                 placeholder="Short summary of the complaint">
+        </div>
+        <div class="col-12">
+          <label class="form-label small fw-semibold">Description *</label>
+          <textarea name="description" class="form-control form-control-sm" rows="2" required
+                    placeholder="Enter complaint details..."></textarea>
+        </div>
+      </div>
+      <div class="mt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <button type="submit" class="btn btn-primary btn-sm">Raise Ticket</button>
+        <span class="text-muted small">Note: Resolved tickets stay open until at least 70% of students who liked the ticket confirm it is resolved.</span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- View Switch Tabs: My Tickets vs All Campus Tickets -->
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item">
+    <a class="nav-link {% if active_view == 'mine' %}active fw-semibold{% endif %}"
+       href="{{ url_for('student_dashboard', view='mine') }}">My Tickets</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if active_view == 'campus' %}active fw-semibold{% endif %}"
+       href="{{ url_for('student_dashboard', view='campus') }}">All Campus Tickets (Like &amp; Verify)</a>
+  </li>
+</ul>
+
+<!-- Filter & Complaints Table -->
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span class="fw-semibold">
+      {% if active_view == 'mine' %}My Raised Tickets{% else %}All Campus Tickets{% endif %}
+      ({{ complaints|length }})
+    </span>
+    <form method="GET" action="{{ url_for('student_dashboard') }}" class="d-flex flex-wrap gap-2">
+      <input type="hidden" name="view" value="{{ active_view }}">
+      <input type="text" name="q" class="form-control form-control-sm" style="width: 170px;"
+             value="{{ filters.q }}" placeholder="Search ID or title">
+      <select name="category_id" class="form-select form-select-sm" style="width: auto;">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+          <option value="{{ cat.category_id }}" {% if filters.category_id == cat.category_id|string %}selected{% endif %}>
+            {{ cat.category_name }}
+          </option>
+        {% endfor %}
+      </select>
+      <select name="status" class="form-select form-select-sm" style="width: auto;">
+        <option value="">All Statuses</option>
+        {% for st in complaint_statuses %}
+          <option value="{{ st }}" {% if filters.status == st %}selected{% endif %}>{{ st }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-sm btn-secondary">Filter</button>
+      <a href="{{ url_for('student_dashboard', view=active_view) }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+    </form>
+  </div>
+
+  {% if complaints %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover table-sm mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Ticket</th>
+            {% if active_view == 'campus' %}<th>Raised By</th>{% endif %}
+            <th>Category</th>
+            <th>Title &amp; Resolution</th>
+            <th>Status</th>
+            <th>Likes &amp; 70% Check</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in complaints %}
+            <tr>
+              <td>#{{ c.complaint_id }}</td>
+              {% if active_view == 'campus' %}
+                <td class="small">
+                  {{ c.raised_by_name }}
+                  <div class="text-muted">{{ c.raised_by_usn }}</div>
+                </td>
+              {% endif %}
+              <td>
+                {{ c.category_name }}
+                <div class="small text-muted">{{ c.priority_level }}</div>
+              </td>
+              <td>
+                <div class="fw-semibold">{{ c.title }}</div>
+                {% if c.resolution_notes %}
+                  <div class="small text-success">Resolution: {{ c.resolution_notes }}</div>
+                {% endif %}
+              </td>
+              <td>
+                {% if c.status == 'Pending' %}
+                  <span class="badge bg-warning text-dark">Pending</span>
+                {% elif c.status == 'Assigned' %}
+                  <span class="badge bg-primary">Assigned</span>
+                {% elif c.status == 'In Progress' %}
+                  <span class="badge bg-info text-dark">In Progress</span>
+                {% elif c.status == 'Resolved' %}
+                  <span class="badge bg-success">Resolved</span>
+                {% else %}
+                  <span class="badge bg-secondary">Closed</span>
+                {% endif %}
+                {% if c.rating %}
+                  <div class="small text-muted">Rated: {{ c.rating }}/5</div>
+                {% endif %}
+              </td>
+              <td class="small">
+                <div><strong>{{ c.like_count }}</strong> like(s)</div>
+                {% if c.status in ['Resolved', 'Closed'] %}
+                  <div class="{% if c.confirm_pct >= close_threshold %}text-success{% else %}text-danger{% endif %}">
+                    {{ c.confirmed_count }}/{{ c.like_count }} agreed ({{ c.confirm_pct }}%)
+                  </div>
+                {% endif %}
+              </td>
+              <td class="text-nowrap">
+                <button type="button" class="btn btn-sm btn-outline-secondary"
+                        data-bs-toggle="modal" data-bs-target="#detailModal"
+                        data-id="{{ c.complaint_id }}"
+                        data-title="{{ c.title }}"
+                        data-desc="{{ c.description }}"
+                        data-meta="Category: {{ c.category_name }} | Status: {{ c.status }} | Submitted: {{ c.submitted_at }}"
+                        data-assigned="{{ c.assigned_staff }}"
+                        data-remarks="{{ c.assignment_remarks or '-' }}"
+                        data-resolution="{{ c.resolution_notes or 'Not resolved yet' }}"
+                        data-feedback="{% if c.rating %}{{ c.rating }}/5 - {{ c.feedback_comments or 'No comment' }}{% endif %}">
+                  View
+                </button>
+
+                {% if c.status != 'Closed' %}
+                  {% if not c.user_liked %}
+                    <form method="POST" action="{{ url_for('like_complaint', complaint_id=c.complaint_id) }}" class="d-inline">
+                      <input type="hidden" name="view" value="{{ active_view }}">
+                      <button type="submit" class="btn btn-sm btn-outline-primary">Like</button>
+                    </form>
+                  {% elif c.status == 'Resolved' and not c.user_confirmed %}
+                    <form method="POST" action="{{ url_for('confirm_resolution', complaint_id=c.complaint_id) }}" class="d-inline">
+                      <input type="hidden" name="view" value="{{ active_view }}">
+                      <button type="submit" class="btn btn-sm btn-success">Agree Resolved</button>
+                    </form>
+                  {% elif c.status == 'Resolved' and c.user_confirmed %}
+                    <span class="badge bg-light text-success border">Agreed</span>
+                  {% elif c.owner_id != current_user.id %}
+                    <form method="POST" action="{{ url_for('like_complaint', complaint_id=c.complaint_id) }}" class="d-inline">
+                      <input type="hidden" name="view" value="{{ active_view }}">
+                      <button type="submit" class="btn btn-sm btn-primary">Liked</button>
+                    </form>
+                  {% endif %}
+                {% endif %}
+
+                {% if c.owner_id == current_user.id and c.status in ['Resolved', 'Closed'] and not c.feedback_id %}
+                  <button type="button" class="btn btn-sm btn-warning"
+                          data-bs-toggle="modal" data-bs-target="#feedbackModal"
+                          data-ticket-id="{{ c.complaint_id }}"
+                          data-ticket-title="{{ c.title }}"
+                          data-resolution-notes="{{ c.resolution_notes or '' }}">
+                    Feedback
+                  </button>
+                {% endif %}
+
+                {% if c.owner_id == current_user.id and c.status == 'Pending' %}
+                  <form method="POST" action="{{ url_for('withdraw_complaint', complaint_id=c.complaint_id) }}"
+                        class="d-inline" onsubmit="return confirm('Withdraw ticket #{{ c.complaint_id }}?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Withdraw</button>
+                  </form>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="card-body text-center text-muted">No matching complaints found.</div>
+  {% endif %}
+</div>
+
+<!-- Feedback Modal -->
+<div class="modal fade" id="feedbackModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="POST" id="feedbackForm">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold">Submit Feedback</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2 fw-semibold" id="fbTicketLabel"></div>
+          <div class="small text-muted mb-3">
+            Resolution: <span id="fbResolutionSummary"></span>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Rating (1 to 5) *</label>
+            <select name="rating" class="form-select form-select-sm" required>
+              <option value="5">5 - Very Satisfied</option>
+              <option value="4">4 - Satisfied</option>
+              <option value="3">3 - Neutral</option>
+              <option value="2">2 - Dissatisfied</option>
+              <option value="1">1 - Very Dissatisfied</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label small fw-semibold">Comments (Optional)</label>
+            <textarea name="comments" class="form-control form-control-sm" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-sm btn-primary">Submit Feedback</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Complaint Detail Modal -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold" id="detTitle"></h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body small">
+        <div class="text-muted mb-2" id="detMeta"></div>
+        <p class="mb-3"><strong>Description:</strong><br><span id="detDesc"></span></p>
+        <p class="mb-2"><strong>Assigned Staff:</strong> <span id="detAssigned"></span></p>
+        <p class="mb-2"><strong>Remarks:</strong> <span id="detRemarks"></span></p>
+        <p class="mb-2"><strong>Resolution:</strong> <span id="detResolution"></span></p>
+        <p class="mb-0"><strong>Feedback:</strong> <span id="detFeedback"></span></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

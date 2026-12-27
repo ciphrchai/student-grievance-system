@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Login - Student Grievance Portal{% endblock %}
+
+{% block content %}
+<div class="auth-box">
+  <div class="card">
+    <div class="card-header fw-semibold">Sign In</div>
+    <div class="card-body p-4">
+      <form method="POST" action="{{ url_for('login') }}">
+        <div class="mb-3">
+          <label for="roleSelect" class="form-label">Role</label>
+          <select name="role" id="roleSelect" class="form-select">
+            {% for r in ['Student', 'Staff', 'Admin'] %}
+              <option value="{{ r }}" {% if selected_role == r %}selected{% endif %}>{{ r }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="identifierInput" id="identifierLabel" class="form-label">Email or USN</label>
+          <input type="text" class="form-control" id="identifierInput" name="identifier" required
+                 placeholder="Enter email or USN">
+        </div>
+
+        <div class="mb-3">
+          <label for="passwordInput" class="form-label">Password</label>
+          <input type="password" class="form-control" id="passwordInput" name="password" required
+                 placeholder="Enter password">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+
+      <div class="text-center mt-3 small">
+        New student? <a href="{{ url_for('register') }}">Register here</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

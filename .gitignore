@@ -1,0 +1,20 @@
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment secrets
+.env
+
+# Generated local SQLite database (auto-built by init_db.py / app.py)
+database/grievance.db
+
+# Presentations & editor temp files
+*.pptx
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

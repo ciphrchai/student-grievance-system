@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Student Registration{% endblock %}
+
+{% block content %}
+<div class="auth-box" style="max-width: 540px;">
+  <div class="card">
+    <div class="card-header fw-semibold">Student Registration</div>
+    <div class="card-body p-4">
+      <form method="POST" action="{{ url_for('register') }}">
+        <div class="row g-3">
+          <div class="col-md-5">
+            <label class="form-label">USN *</label>
+            <input type="text" class="form-control text-uppercase" name="usn" required
+                   value="{{ form.get('usn', '') }}" placeholder="e.g. 1BY25CS101">
+          </div>
+          <div class="col-md-7">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-control" name="name" required
+                   value="{{ form.get('name', '') }}">
+          </div>
+          <div class="col-md-7">
+            <label class="form-label">Email *</label>
+            <input type="email" class="form-control" name="email" required
+                   value="{{ form.get('email', '') }}" placeholder="name@bmsit.in">
+          </div>
+          <div class="col-md-5">
+            <label class="form-label">Phone</label>
+            <input type="text" class="form-control" name="phone"
+                   value="{{ form.get('phone', '') }}">
+          </div>
+          <div class="col-md-8">
+            <label class="form-label">Department *</label>
+            <select class="form-select" name="dept_id" required>
+              <option value="">Select department</option>
+              {% for d in departments %}
+                <option value="{{ d.dept_id }}" {% if form.get('dept_id')|string == d.dept_id|string %}selected{% endif %}>
+                  {{ d.dept_name }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Semester (1-8) *</label>
+            <input type="number" class="form-control" name="semester" min="1" max="8" required
+                   value="{{ form.get('semester', '3') }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Password *</label>
+            <input type="password" class="form-control" name="password" minlength="6" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Confirm Password *</label>
+            <input type="password" class="form-control" name="confirm_password" minlength="6" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mt-4">Register</button>
+      </form>
+
+      <div class="text-center mt-3 small">
+        Already have an account? <a href="{{ url_for('login', role='Student') }}">Sign in</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

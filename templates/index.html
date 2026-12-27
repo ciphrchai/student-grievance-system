@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Home - Student Grievance Portal{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+  <div class="card-body p-4">
+    <h2 class="h4 fw-bold mb-2">Student Grievance and Complaint Management System</h2>
+    <p class="text-muted mb-3">
+      Submit campus or academic complaints, track their status from assignment to resolution, and share feedback once resolved.
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+      {% if current_user %}
+        <a href="{{ url_for('dashboard_redirect') }}" class="btn btn-primary">Go to Dashboard</a>
+      {% else %}
+        <a href="{{ url_for('login', role='Student') }}" class="btn btn-primary">Student Login</a>
+        <a href="{{ url_for('login', role='Staff') }}" class="btn btn-outline-secondary">Staff Login</a>
+        <a href="{{ url_for('login', role='Admin') }}" class="btn btn-outline-dark">Admin Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-link">New Student Registration</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <div class="text-muted small">Total Complaints</div>
+        <div class="stat-num">{{ kpis.total_complaints }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <div class="text-muted small">Resolved / Closed</div>
+        <div class="stat-num text-success">{{ kpis.resolved_count }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <div class="text-muted small">Unresolved</div>
+        <div class="stat-num text-warning">{{ kpis.unresolved_count }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <div class="text-muted small">Avg. Resolution Time</div>
+        <div class="stat-num">{{ kpis.avg_resolution_hours }} hrs</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h6 class="card-title fw-bold">Students</h6>
+        <p class="card-text small text-muted">
+          Register with your USN, lodge grievances under the right category, monitor live status updates, and rate resolved tickets.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h6 class="card-title fw-bold">Staff</h6>
+        <p class="card-text small text-muted">
+          View complaints allocated to you, mark them In Progress while working on them, and record resolution notes.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h6 class="card-title fw-bold">Administration</h6>
+        <p class="card-text small text-muted">
+          Manage categories, departments, and staff records, assign pending tickets, and view department-wise SQL reports.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
